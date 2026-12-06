@@ -110,6 +110,13 @@ region `syd1`, and Large Functions on.
 - **Evidence images:** not stored. They are regenerated from the source imagery and served only
   if they match the SHA-256 recorded at detection time.
 
+### Moving to Render
+
+Vercel has blocked the account since 2026-11-30. `render.yaml` describes one Render Docker web
+service built from the `Dockerfile` (API and dashboard in one container; the build fetches the demo
+pack from the GitHub release). It is **not applied**: creating it, its secrets (`POSTGRES_URL`,
+`GEMINI_API_KEY`) and any domain wait on the founder.
+
 ## Demo script (about 5 minutes)
 
 1. **Change detection** → *Deepor Beel*. Step through the 2020–2026 imagery timeline, then

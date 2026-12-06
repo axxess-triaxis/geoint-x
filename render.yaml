@@ -1,0 +1,31 @@
+# Render Blueprint for GEOINT-X (AXXESS Suite plan, step R13: move off Vercel).
+#
+# Vercel has blocked the account since 2026-11-30, and geoint-x.vercel.app ran there as a Python
+# function plus a separate dashboard project. On Render one Docker web service runs the existing
+# Dockerfile: FastAPI serves the API and the built dashboard, so both Vercel projects become one.
+#
+# Not applied anywhere yet: creating the service, entering any secret value, a paid plan and DNS
+# wait on the founder's explicit yes. vercel_build.py and server.py stay until the cutover.
+#
+# - The Docker build fetches the demo-pack rasters from the GitHub release (hash-verified).
+# - Plan: free (512 MB). Detection with rasterio over the demo pack may need more memory; moving to
+#   a paid instance is a spending decision for the founder. Unmeasured.
+# - State: without POSTGRES_URL the app uses SQLite in the container, which resets on every restart
+#   or deploy. Set POSTGRES_URL (the existing hosted Postgres, interim) to keep cases.
+# - The app reads PORT, which Render sets.
+services:
+  - type: web
+    name: geoint-x
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: false
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: POSTGRES_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
