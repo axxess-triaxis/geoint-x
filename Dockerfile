@@ -13,12 +13,14 @@ RUN npm run build
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=8080
 WORKDIR /app
+# rasterio's manylinux wheel links libexpat, which python:3.12-slim does not ship.
+RUN apt-get update && apt-get install -y --no-install-recommends libexpat1 && rm -rf /var/lib/apt/lists/*
 COPY backend/pyproject.toml backend/
 COPY backend/src backend/src
 RUN pip install --no-cache-dir ./backend
 COPY data/demo_pack data/demo_pack
 COPY scripts/demo_pack_archive.py scripts/demo_pack_archive.py
-RUN python scripts/demo_pack_archive.py verify > /dev/null     || (python scripts/demo_pack_archive.py fetch && rm -f data/demo_pack.tar.gz)
+RUN python scripts/demo_pack_archive.py verify > /dev/null || (python scripts/demo_pack_archive.py fetch && rm -f data/demo_pack.tar.gz)
 COPY --from=web /web/dist frontend/dist
 ENV GEOINTX_PACK_DIR=/app/data/demo_pack \
     GEOINTX_VAR_DIR=/tmp/geointx \
