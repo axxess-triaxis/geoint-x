@@ -17,11 +17,13 @@ GEOINT-X is geospatial change intelligence for Assam (North-East SEVA FIRST Inno
 ## Commands
 
 ```bash
-cd backend && uv sync && uv run pytest
-cd backend && uv run ruff check src tests ../scripts && uv run ruff format --check src tests
-cd backend && uv run mypy src
-cd frontend && npm ci && npm run typecheck && npm run lint && npm run build
-cd frontend && npm run test:e2e
+(cd backend && uv sync && uv run pytest)
+(cd backend && uv run ruff check src tests ../scripts && uv run ruff format --check src tests)
+(cd backend && uv run mypy src)
+(cd frontend && npm ci && npm run typecheck && npm run lint && npm run build)
+# e2e needs the demo rasters (see data/README.md) and a Playwright browser
+(cd backend && uv run python ../scripts/demo_pack_archive.py fetch)
+(cd frontend && npx playwright install chromium && npm run test:e2e)
 ```
 
 ## CI
