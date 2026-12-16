@@ -28,7 +28,7 @@ GEOINT-X is geospatial change intelligence for Assam (North-East SEVA FIRST Inno
 
 ## CI
 
-CodeQL only; run the backend and frontend checks above before pushing.
+`ci.yml` runs the backend checks (ruff, mypy, pytest) and the frontend typecheck, lint and build on every pull request and on `main`; CodeQL also runs.
 
 ## Rules
 
